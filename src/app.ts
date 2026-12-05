@@ -43,6 +43,8 @@ app.use(cors({
     "http://localhost:3001",
     "https://localhost:3001",
     "https://itemmaster.globalvisions.com.ph:3001",
+    "https://itemmaster.globalvisionsinc.com.ph:3001",
+    "https://itemmaster.globalvisionsinc.com.ph",
     "https://bucket-vision-exp.vercel.app",
     "https://vision.globalvisionsinc.com.ph"
   ],
