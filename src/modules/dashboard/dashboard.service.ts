@@ -6,6 +6,7 @@ import {
   rollupHealth, summarizeHealth, HealthSummary, WorkSchedule,
 } from "../../utils/schedule-health";
 import { manilaCalendarDay } from "../progress/planned-progress";
+import { buildBudgetSummary, loadPlannedProgress } from "./dashboard.budget";
 
 const HEALTH_RANK: Record<string, number> = {
   DANGER: 0,
@@ -44,6 +45,7 @@ export class DashboardService {
       description: true,
       progress: true,
       isBudgeted: true,
+      totalBudget: true,
       versionLabel: true,
       versionNumber: true,
       status: true,
@@ -83,6 +85,23 @@ export class DashboardService {
       }),
     ]);
     const projectIds = projects.map((project) => project.id);
+
+    // Budget and earned value (budget x progress). Never allowed to break the rest of the dashboard.
+    const plannedProgress = await loadPlannedProgress(projects, asOf).catch((error) => {
+      console.error("[dashboard] planned progress unavailable", error);
+      return new Map<string, number | null>();
+    });
+    const budget = buildBudgetSummary(
+      projects.map((project) => ({
+        id: project.id,
+        name: project.name,
+        totalBudget: project.isBudgeted ? project.totalBudget : null,
+        progress: Number(project.progress),
+        plannedProgress: plannedProgress.get(project.id) ?? null,
+        startDate: project.startDate,
+        expectedEndDate: project.expectedEndDate,
+      }))
+    );
 
     const businessUnitIds = [
       ...new Set(
@@ -288,6 +307,7 @@ export class DashboardService {
         },
       },
       pendingReviewAndApproval,
+      budget,
       generatedAt: asOf.toISOString(),
     };
   }

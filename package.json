@@ -15,6 +15,7 @@
     "test:progress": "ts-node src/modules/progress/progress-precision.test.ts",
     "test:assets": "ts-node src/services/s3-assets.service.test.ts",
     "test:discussions": "ts-node src/modules/discussion/discussion.test.ts && ts-node src/modules/discussion/discussion.inbox.test.ts",
+    "test:dashboard-budget": "ts-node src/modules/dashboard/dashboard.budget.test.ts",
     "test:project-access": "ts-node src/modules/project-access/project-access.test.ts",
     "test:project-guards": "ts-node src/middleware/project-role.middleware.test.ts",
     "parity:project-access": "ts-node src/modules/project-access/project-access.parity.ts",
