@@ -1,0 +1,1 @@
+ALTER TYPE "ApprovalRequestType" ADD VALUE 'BOM_TEMPLATE';

@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { ApprovalFlowService } from "./approval.flow.service";
+import { parseRequestType } from "./approval.request-type";
 
 export class ApprovalFlowController {
   /**
@@ -8,7 +9,7 @@ export class ApprovalFlowController {
    */
   static async createFlow(req: Request, res: Response) {
     try {
-      const { name, description, isDefault, selfApprovalMode, steps } = req.body;
+      const { name, description, isDefault, requestType, selfApprovalMode, steps } = req.body;
 
       // Validate input
       if (!name || !steps || steps.length === 0) {
@@ -76,6 +77,7 @@ export class ApprovalFlowController {
         name,
         description,
         isDefault: isDefault || false,
+        requestType,
         selfApprovalMode,
         steps: sortedSteps
       });
@@ -103,7 +105,9 @@ export class ApprovalFlowController {
   static async getAllFlows(req: Request, res: Response) {
     try {
       const onlyActive = req.query.active === "true";
-      const flows = await ApprovalFlowService.getAllFlows(onlyActive);
+      // Callers that do not say get VISION project flows only, so other types never reach them.
+      const requestType = req.query.requestType === "ALL" ? undefined : parseRequestType(req.query.requestType);
+      const flows = await ApprovalFlowService.getAllFlows(onlyActive, requestType);
 
       return res.json({
         success: true,
@@ -153,7 +157,7 @@ export class ApprovalFlowController {
   static async updateFlow(req: Request, res: Response) {
     try {
       const flowId = Array.isArray(req.params.flowId) ? req.params.flowId[0] : req.params.flowId;
-      const { name, description, isDefault, isActive, selfApprovalMode, steps } = req.body;
+      const { name, description, isDefault, isActive, requestType, selfApprovalMode, steps } = req.body;
 
       if (
         selfApprovalMode &&
@@ -174,6 +178,7 @@ export class ApprovalFlowController {
         description,
         isDefault,
         isActive,
+        requestType,
         selfApprovalMode,
         steps
       });

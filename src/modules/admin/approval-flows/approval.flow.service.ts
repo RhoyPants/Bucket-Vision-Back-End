@@ -1,4 +1,6 @@
+import { ApprovalRequestType, Prisma } from "@prisma/client";
 import prisma from "../../../config/prisma";
+import { parseRequestType } from "./approval.request-type";
 
 interface ApprovalStepInput {
   order: number;
@@ -15,6 +17,7 @@ interface CreateApprovalFlowInput {
   name: string;
   description?: string;
   isDefault?: boolean;
+  requestType?: ApprovalRequestType;
   selfApprovalMode?: "OWN_STEP" | "THROUGH_HIGHEST_STEP";
   steps: ApprovalStepInput[];
 }
@@ -24,6 +27,7 @@ interface UpdateApprovalFlowInput {
   description?: string;
   isDefault?: boolean;
   isActive?: boolean;
+  requestType?: ApprovalRequestType;
   selfApprovalMode?: "OWN_STEP" | "THROUGH_HIGHEST_STEP";
   steps?: ApprovalStepInput[];
 }
@@ -98,6 +102,14 @@ export class ApprovalFlowService {
     },
   } as const;
 
+  /** Only one flow per request type is in use, so the others of that type step down. */
+  private static clearDefault(tx: Prisma.TransactionClient, requestType: ApprovalRequestType, exceptId?: string) {
+    return tx.approvalFlow.updateMany({
+      where: { requestType, isDefault: true, ...(exceptId ? { id: { not: exceptId } } : {}) },
+      data: { isDefault: false },
+    });
+  }
+
   /**
    * Create a new approval flow with steps
    */
@@ -112,26 +124,22 @@ export class ApprovalFlowService {
         throw new Error(`Approval flow "${data.name}" already exists`);
       }
 
-      // If marking as default, unset others
-      if (data.isDefault) {
-        await (prisma as any).approvalFlow.updateMany({
-          where: { isDefault: true },
-          data: { isDefault: false }
-        });
-      }
+      const requestType = parseRequestType(data.requestType);
+      const steps = data.steps.map((step) => this.buildStepCreateInput(step));
 
-      // Create flow with steps
-      const flow = await (prisma as any).approvalFlow.create({
-        data: {
-          name: data.name,
-          description: data.description,
-          isDefault: data.isDefault || false,
-          selfApprovalMode: data.selfApprovalMode || "THROUGH_HIGHEST_STEP",
-          steps: {
-            create: data.steps.map((step) => this.buildStepCreateInput(step))
-          }
-        },
-        include: { steps: this.stepInclude }
+      const flow = await prisma.$transaction(async (tx) => {
+        if (data.isDefault) await this.clearDefault(tx, requestType);
+        return (tx as any).approvalFlow.create({
+          data: {
+            name: data.name,
+            description: data.description,
+            requestType,
+            isDefault: data.isDefault || false,
+            selfApprovalMode: data.selfApprovalMode || "THROUGH_HIGHEST_STEP",
+            steps: { create: steps }
+          },
+          include: { steps: this.stepInclude }
+        });
       });
 
       return flow;
@@ -143,10 +151,10 @@ export class ApprovalFlowService {
   /**
    * Get all approval flows
    */
-  static async getAllFlows(onlyActive = false) {
+  static async getAllFlows(onlyActive = false, requestType?: ApprovalRequestType) {
     try {
       const flows = await (prisma as any).approvalFlow.findMany({
-        where: onlyActive ? { isActive: true } : undefined,
+        where: { ...(onlyActive ? { isActive: true } : {}), ...(requestType ? { requestType } : {}) },
         include: {
           steps: this.stepInclude,
         },
@@ -187,7 +195,8 @@ export class ApprovalFlowService {
   static async updateFlow(flowId: string, data: UpdateApprovalFlowInput) {
     try {
       const flow = await (prisma as any).approvalFlow.findUnique({
-        where: { id: flowId }
+        where: { id: flowId },
+        include: { _count: { select: { projects: true } } }
       });
 
       if (!flow) {
@@ -205,39 +214,30 @@ export class ApprovalFlowService {
         }
       }
 
-      // If marking as default, unset others
-      if (data.isDefault === true) {
-        await (prisma as any).approvalFlow.updateMany({
-          where: { isDefault: true, id: { not: flowId } },
-          data: { isDefault: false }
-        });
+      const requestType = data.requestType === undefined ? flow.requestType : parseRequestType(data.requestType);
+      if (requestType !== flow.requestType && flow._count.projects > 0) {
+        throw new Error("Projects are assigned to this flow, so its request type cannot change.");
       }
+      const isDefault = data.isDefault ?? flow.isDefault;
+      const steps = data.steps?.length ? data.steps.map((step) => this.buildStepCreateInput(step)) : undefined;
 
-      // Delete old steps if updating
-      if (data.steps && data.steps.length > 0) {
-        await (prisma as any).approvalStep.deleteMany({
-          where: { flowId }
+      // One transaction: a failure must not leave the flow without its steps or without a default.
+      const updated = await prisma.$transaction(async (tx) => {
+        if (isDefault) await this.clearDefault(tx, requestType, flowId);
+        if (steps) await tx.approvalStep.deleteMany({ where: { flowId } });
+        return (tx as any).approvalFlow.update({
+          where: { id: flowId },
+          data: {
+            name: data.name,
+            description: data.description,
+            requestType,
+            isDefault,
+            isActive: data.isDefault ? true : data.isActive,
+            selfApprovalMode: data.selfApprovalMode,
+            steps: steps ? { create: steps } : undefined
+          },
+          include: { steps: this.stepInclude }
         });
-      }
-
-      // Update flow
-      const updated = await (prisma as any).approvalFlow.update({
-        where: { id: flowId },
-        data: {
-          name: data.name,
-          description: data.description,
-          isDefault: data.isDefault,
-          isActive: data.isActive,
-          selfApprovalMode: data.selfApprovalMode,
-          steps: data.steps
-            ? {
-                create: data.steps.map((step) => this.buildStepCreateInput(step))
-              }
-            : undefined
-        },
-        include: {
-          steps: this.stepInclude,
-        }
       });
 
       return updated;
@@ -281,10 +281,10 @@ export class ApprovalFlowService {
   /**
    * Get default flow
    */
-  static async getDefaultFlow() {
+  static async getDefaultFlow(requestType: ApprovalRequestType = ApprovalRequestType.VISION_PROJECT) {
     try {
       const flow = await (prisma as any).approvalFlow.findFirst({
-        where: { isDefault: true, isActive: true },
+        where: { requestType, isDefault: true, isActive: true },
         include: {
           steps: this.stepInclude,
         }
@@ -356,19 +356,14 @@ export class ApprovalFlowService {
         throw new Error(`Approval flow not found`);
       }
 
-      // Unset all other defaults
-      await (prisma as any).approvalFlow.updateMany({
-        where: { isDefault: true, id: { not: flowId } },
-        data: { isDefault: false }
-      });
-
-      // Set this one as default
-      const updated = await (prisma as any).approvalFlow.update({
-        where: { id: flowId },
-        data: { isDefault: true },
-        include: {
-          steps: this.stepInclude,
-        }
+      // Replace the default of the same request type only.
+      const updated = await prisma.$transaction(async (tx) => {
+        await this.clearDefault(tx, flow.requestType, flowId);
+        return (tx as any).approvalFlow.update({
+          where: { id: flowId },
+          data: { isDefault: true, isActive: true },
+          include: { steps: this.stepInclude }
+        });
       });
 
       return updated;

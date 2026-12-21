@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test:email": "ts-node src/modules/email/email.test.ts",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node -r ts-node/register/transpile-only --test src/modules/bom/approval/approval.rules.test.ts src/modules/bom/access/access.rules.test.ts src/modules/bom/structure-template/structure.fields.test.ts",
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "seed": "ts-node prisma/seed.ts",
     "seed:completed-surevax-local": "ts-node prisma/seed-completed-surevax-sample.ts",
@@ -50,6 +50,7 @@
     "handlebars": "^4.7.9",
     "jsonwebtoken": "^9.0.3",
     "jszip": "^3.10.1",
+    "mssql": "^12.8.4",
     "prisma": "^5.22.0",
     "puppeteer": "^25.4.0"
   },

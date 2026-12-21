@@ -138,5 +138,55 @@
     "name": "Business Units",
     "key": "settings_business_units",
     "path": "/settings?tab=businessUnits"
+  },
+  {
+    "name": "BOM Portal",
+    "key": "bom",
+    "path": "/bom"
+  },
+  {
+    "name": "BOM Dashboard",
+    "key": "bom_dashboard",
+    "path": "/bom/dashboard"
+  },
+  {
+    "name": "BOM Projects (Create / Edit)",
+    "key": "bom_projects",
+    "path": "/bom/projects/new"
+  },
+  {
+    "name": "BOM My Requests",
+    "key": "bom_my_requests",
+    "path": "/bom/my-requests"
+  },
+  {
+    "name": "BOM My Drafts",
+    "key": "bom_my_drafts",
+    "path": "/bom/my-drafts"
+  },
+  {
+    "name": "BOM Items",
+    "key": "bom_items",
+    "path": "/bom/items"
+  },
+  {
+    "name": "BOM Units (UOM)",
+    "key": "bom_uoms",
+    "path": "/bom/uoms"
+  },
+  {
+    "name": "BOM Price List",
+    "key": "bom_price_list",
+    "path": "/bom/price-list"
+  },
+  {
+    "name": "BOM Templates",
+    "key": "bom_templates",
+    "path": "/bom/bom-templates"
+  },
+  {
+    "name": "BOM Report Templates",
+    "key": "bom_report_templates",
+    "path": "/bom/report-templates"
   }
 ]

@@ -66,6 +66,7 @@ model User {
   updatedDashboardKpis            DashboardKpi[]                   @relation("DashboardKpiUpdatedBy")
   reviewedSsoRegistrations        SsoRegistration[]                @relation("SsoRegistrationReviewedBy")
   ssoRegistrationAuditChanges     SsoRegistrationAudit[]
+  bomApprovals BomApproval[] @relation("BomApprovals")
 }
 
 model Role {
@@ -74,12 +75,23 @@ model Role {
   isActive         Boolean           @default(true)
   rolePermissions  RolePermission[]
   projectAccess    RoleProjectAccess[]
+  bomAccess        RoleBomAccess[]
   users            User[]
   ssoRegistrations SsoRegistration[]
 }
 
 /// Which projects a role can see. One row = one setting turned ON for the role; the keys
 /// (scope.all, scope.business_unit, status.DRAFT, ...) are defined in src/modules/project-access.
+model RoleBomAccess {
+  id     String @id @default(uuid())
+  roleId String
+  key    String
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, key])
+  @@index([key])
+}
+
 model RoleProjectAccess {
   id     String @id @default(uuid())
   roleId String
@@ -561,6 +573,9 @@ model ApprovalFlow {
   updatedAt        DateTime       @updatedAt
   executionMode    String         @default("SEQUENTIAL")
   selfApprovalMode String         @default("THROUGH_HIGHEST_STEP")
+  /// What the flow approves. isDefault marks the one flow in use for its request type
+  /// (also enforced by the partial unique index ApprovalFlow_one_default_per_type).
+  requestType      ApprovalRequestType @default(VISION_PROJECT)
   steps            ApprovalStep[]
   projects         Project[]
 
@@ -1259,6 +1274,13 @@ enum ProjectStatus {
   ARCHIVED
 }
 
+enum ApprovalRequestType {
+  VISION_PROJECT
+  BOM
+  PROGRESS_DECREASE
+  BOM_TEMPLATE
+}
+
 enum ApprovalLevel {
   BU_HEAD
   OP
@@ -1495,4 +1517,187 @@ model DiscussionAttachment {
 
   @@index([discussionId])
   @@index([replyId])
+}
+
+// ─── BOM Portal ─────────────────────────────────────────────────────────────
+
+enum BomTemplateStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+/// Reusable table layout for BOM and cost estimates. BOMs copy it when they are created,
+/// so publishing a new version never changes an existing BOM.
+model BomTableTemplate {
+  id             String            @id @default(uuid())
+  name           String
+  description    String            @default("")
+  status         BomTemplateStatus @default(DRAFT)
+  version        Int               @default(1)
+  /// Column and group tree, validated in modules/bom/template.validation.ts.
+  columns        Json
+  levelNames     String[]
+  showSubtotals  Boolean           @default(true)
+  pickLowestOnly Boolean           @default(false)
+  createdById    String
+  updatedById    String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([status, updatedAt])
+}
+
+/// BOM Item Master: what can be added under a subtask.
+model BomItem {
+  id               String   @id @default(uuid())
+  itemCode         String   @unique
+  name             String
+  description      String   @default("")
+  unit             String
+  itemClass        String   @default("")
+  itemGroup        String   @default("")
+  /// Not used anymore: prices live in BomItemPrice. Kept so no column is ever dropped.
+  internalUnitCost Decimal  @default(0) @db.Decimal(18, 2)
+  fluctuationRate  Decimal  @default(0) @db.Decimal(7, 2)
+  isActive         Boolean  @default(true)
+  /// Set for items copied from the Item Master database; those are not edited here.
+  syncedAt         DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  prices           BomItemPrice[]
+}
+
+/// Price List of an item. The price in effect today is what a BOM uses.
+model BomItemPrice {
+  id              String    @id @default(uuid())
+  itemId          String
+  item            BomItem   @relation(fields: [itemId], references: [id])
+  unit            String
+  price           Decimal   @db.Decimal(19, 6)
+  /// Percent added to the internal price to get the external (client) price.
+  fluctuationRate Decimal   @default(0) @db.Decimal(9, 4)
+  effectiveFrom   DateTime
+  effectiveTo     DateTime?
+  isActive        Boolean   @default(true)
+  /// Row id in the Item Master price list. Empty for prices typed in the BOM Portal.
+  sourceId        Int?      @unique
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([itemId])
+}
+
+/// Saved Scope > Task > Subtask > Item structure that "Add Template" copies into a new BOM.
+model BomStructureTemplate {
+  id          String   @id @default(uuid())
+  name        String
+  description String   @default("")
+  nodes       Json
+  /// Custom item fields of this template: [{ id, name, type, options, required }]. Values live in each item row.
+  fields      Json     @default("[]")
+  /// Set when the template was saved automatically from an awarded project.
+  sourceProjectId String? @unique
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  /// Only an approved template can be used on a new BOM.
+  status      BomStructureStatus @default(DRAFT)
+  /// A template with approval history is hidden instead of deleted.
+  deletedAt   DateTime?
+  approvals   BomApproval[]
+}
+
+enum BomStructureStatus {
+  DRAFT
+  FOR_APPROVAL
+  APPROVED
+}
+
+enum BomProjectStatus {
+  DRAFT
+  FOR_APPROVAL
+  APPROVED
+  AWARDED
+  NOT_AWARDED
+}
+
+model BomProject {
+  id          String           @id @default(uuid())
+  name        String
+  status      BomProjectStatus @default(DRAFT)
+  /// Project details, work schedule and template choice from the wizard.
+  form        Json
+  /// Scope > Task > Subtask > Item rows, with item prices as they were when saved.
+  nodes       Json
+  createdById String
+  updatedById String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  approvals   BomApproval[]
+  itemRequests BomItemRequest[]
+
+  @@index([status, updatedAt])
+}
+
+/// One approver of one submission of a BOM or of a BOM template (exactly one of the two is set). The flow's settings are copied at submit time, so
+/// editing the flow later does not change a running approval. Rows are never deleted.
+model BomApproval {
+  id            String         @id @default(uuid())
+  projectId     String?
+  project       BomProject?    @relation(fields: [projectId], references: [id])
+  templateId    String?
+  template      BomStructureTemplate? @relation(fields: [templateId], references: [id])
+  round         Int
+  stepOrder     Int
+  position      Int
+  stepLabel     String
+  flowName      String
+  sequential    Boolean
+  requiresAll   Boolean
+  canReject     Boolean
+  approverId    String
+  approver      User           @relation("BomApprovals", fields: [approverId], references: [id])
+  submittedById String
+  status        ApprovalStatus @default(PENDING)
+  remarks       String?
+  actedAt       DateTime?
+  createdAt     DateTime       @default(now())
+
+  @@index([approverId, status])
+  @@index([projectId, round])
+  @@index([templateId, round])
+}
+
+/// An item on an approved BOM that the Item Master does not have yet, waiting to be enrolled there.
+/// The tag is the link back: it stays the same even if the name or description is changed on enrolment.
+model BomItemRequest {
+  id               String     @id @default(uuid())
+  tag              String     @unique
+  projectId        String
+  project          BomProject @relation(fields: [projectId], references: [id])
+  name             String
+  unit             String
+  internalUnitCost Decimal    @db.Decimal(14, 2)
+  /// PENDING until it is sent to the Item Master Portal.
+  status           String     @default("PENDING")
+  /// The enrolled item, once known.
+  itemId           String?
+  sentAt           DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  @@index([status, createdAt])
+}
+
+/// Units of measure. Synced from the Item Master (syncedAt set) or added in the BOM Portal.
+/// Items and prices store the unit's name, so a unit is switched off instead of deleted.
+model BomUom {
+  id        String    @id @default(uuid())
+  code      String    @unique
+  name      String    @unique
+  isActive  Boolean   @default(true)
+  syncedAt  DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }

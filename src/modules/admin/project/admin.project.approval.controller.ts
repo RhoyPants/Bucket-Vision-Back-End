@@ -44,6 +44,16 @@ export class AdminProjectApprovalController {
           });
         }
 
+        if (flow.requestType !== "VISION_PROJECT") {
+          return res.status(400).json({
+            success: false,
+            error: {
+              code: "FLOW_WRONG_TYPE",
+              message: "This approval flow is not for VISION projects"
+            }
+          });
+        }
+
         if (!flow.isActive) {
           return res.status(400).json({
             success: false,

@@ -7,7 +7,8 @@ export class ApprovalService {
     return mode === "SEQUENTIAL" ? "SEQUENTIAL" : "PARALLEL";
   }
 
-  private async resolveStepApproverIds(step: any, project: any): Promise<string[]> {
+  // Also used by the BOM approval, so both resolve approvers the same way.
+  async resolveStepApproverIds(step: any, project: any): Promise<string[]> {
     const source =
       step.approverSource || (step.useSpecificUsers ? "SPECIFIC_USERS" : "ROLE");
 
@@ -499,7 +500,7 @@ export class ApprovalService {
     if (!flow) {
       // Use default flow
       flow = await (prisma as any).approvalFlow.findFirst({
-        where: { isDefault: true, isActive: true },
+        where: { requestType: "VISION_PROJECT", isDefault: true, isActive: true },
         include: {
           steps: {
             orderBy: { order: "asc" },

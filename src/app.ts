@@ -35,6 +35,7 @@ import viscussionInboxRoutes from "./modules/discussion/viscussion-inbox.routes"
 import projectAccessRoutes from "./modules/project-access/project-access.routes";
 import pinMasterRoutes from "./modules/pin-master/pin-master.routes";
 import emailRoutes from "./modules/email/email.routes";
+import bomRoutes from "./modules/bom/bom.routes";
 
 const app = express();
 app.use(cors({
@@ -53,6 +54,8 @@ app.use(cors({
   exposedHeaders: ["Content-Disposition", "X-Health-Rules-Version"],
 }));
 
+// A BOM of several thousand rows is a few MB of JSON. The parser that runs first decides the limit, so this one comes before the default.
+app.use("/api/bom", express.json({ limit: "10mb" }));
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -93,6 +96,7 @@ app.use("/api/reports", reportRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/pin-masters", pinMasterRoutes);
 app.use("/api/emails", emailRoutes);
+app.use("/api/bom", bomRoutes);
     
 
 app.get("/test-auth", authenticate, (req: any, res) => {
