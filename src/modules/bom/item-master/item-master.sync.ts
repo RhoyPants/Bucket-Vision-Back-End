@@ -7,7 +7,7 @@ import { readItemMaster } from "./item-master.source";
  * only switched off, and items or prices typed in the BOM Portal are left alone.
  */
 export async function syncItemMaster() {
-  const { items, prices, uoms } = await readItemMaster();
+  const { items, prices, uoms, source } = await readItemMaster();
   // An empty read is far more likely a problem at the source than everything being withdrawn.
   if (!items.length || !prices.length) throw new BomError("The Item Master returned nothing. Nothing was changed.", 502);
 
@@ -77,5 +77,5 @@ export async function syncItemMaster() {
     { timeout: 180_000 },
   );
 
-  return counts;
+  return { ...counts, source };
 }

@@ -1,0 +1,1745 @@
+{
+  "_note": "SAMPLE data for testing the BOM Portal. Used by Sync from Item Master only when the Item Master database is not configured. Prices are made up. Item codes start with TST-, price ids are negative, so none can clash with the real Item Master. When the real database is connected, a sync switches these off (nothing is deleted).",
+  "uoms": [
+    {
+      "code": "PC",
+      "name": "PIECE"
+    },
+    {
+      "code": "M",
+      "name": "METER"
+    },
+    {
+      "code": "ROLL",
+      "name": "ROLL"
+    },
+    {
+      "code": "BOX",
+      "name": "BOX"
+    },
+    {
+      "code": "SET",
+      "name": "SET"
+    },
+    {
+      "code": "LOT",
+      "name": "LOT"
+    },
+    {
+      "code": "KG",
+      "name": "KILOGRAM"
+    },
+    {
+      "code": "LTR",
+      "name": "LITER"
+    },
+    {
+      "code": "HR",
+      "name": "HOUR"
+    },
+    {
+      "code": "DAY",
+      "name": "DAY"
+    },
+    {
+      "code": "UNIT",
+      "name": "UNIT"
+    },
+    {
+      "code": "PAIR",
+      "name": "PAIR"
+    },
+    {
+      "code": "BAG",
+      "name": "BAG"
+    },
+    {
+      "code": "SQM",
+      "name": "SQUARE METER"
+    }
+  ],
+  "items": [
+    {
+      "itemCode": "TST-0001",
+      "name": "CAT6 UTP Cable, 305m",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "ROLL"
+    },
+    {
+      "itemCode": "TST-0002",
+      "name": "CAT6A UTP Cable, 305m",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "ROLL"
+    },
+    {
+      "itemCode": "TST-0003",
+      "name": "Fiber Optic Cable, 12-core SM",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "M"
+    },
+    {
+      "itemCode": "TST-0004",
+      "name": "Fiber Optic Cable, 24-core SM",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "M"
+    },
+    {
+      "itemCode": "TST-0005",
+      "name": "RG6 Coaxial Cable",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "M"
+    },
+    {
+      "itemCode": "TST-0006",
+      "name": "Electrical Wire THHN 3.5mm2",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "M"
+    },
+    {
+      "itemCode": "TST-0007",
+      "name": "Electrical Wire THHN 5.5mm2",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "M"
+    },
+    {
+      "itemCode": "TST-0008",
+      "name": "Electrical Wire THHN 8mm2",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "M"
+    },
+    {
+      "itemCode": "TST-0009",
+      "name": "Flexible Conduit 20mm",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "M"
+    },
+    {
+      "itemCode": "TST-0010",
+      "name": "PVC Conduit 20mm",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0011",
+      "name": "PVC Conduit 25mm",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0012",
+      "name": "Cable Tray 100x50mm, 2.4m",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0013",
+      "name": "Cable Ties 200mm, 100pcs",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "BOX"
+    },
+    {
+      "itemCode": "TST-0014",
+      "name": "Velcro Cable Tie, 10m",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "ROLL"
+    },
+    {
+      "itemCode": "TST-0015",
+      "name": "RJ45 Connector CAT6, 100pcs",
+      "itemClass": "Materials",
+      "itemGroup": "Cabling & Wiring",
+      "unit": "BOX"
+    },
+    {
+      "itemCode": "TST-0016",
+      "name": "24-Port Gigabit Switch",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0017",
+      "name": "48-Port Gigabit Switch",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0018",
+      "name": "24-Port PoE Switch",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0019",
+      "name": "Wireless Access Point Indoor",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0020",
+      "name": "Wireless Access Point Outdoor",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0021",
+      "name": "Wireless Controller",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0022",
+      "name": "Router Enterprise",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0023",
+      "name": "Firewall Appliance",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0024",
+      "name": "Patch Panel 24-Port CAT6",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0025",
+      "name": "Patch Cord CAT6 1m",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0026",
+      "name": "Patch Cord CAT6 3m",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0027",
+      "name": "Fiber Patch Cord LC-LC 3m",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0028",
+      "name": "SFP+ Transceiver 10G",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0029",
+      "name": "Network Rack 42U",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0030",
+      "name": "Rack Mount Cable Manager",
+      "itemClass": "Equipment",
+      "itemGroup": "Networking",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0031",
+      "name": "Circuit Breaker 20A",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0032",
+      "name": "Circuit Breaker 30A",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0033",
+      "name": "Circuit Breaker 60A",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0034",
+      "name": "Panel Board 12-Branch",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0035",
+      "name": "Panel Board 24-Branch",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0036",
+      "name": "Convenience Outlet Duplex",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0037",
+      "name": "Wall Switch 1-Gang",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0038",
+      "name": "LED Panel Light 600x600",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0039",
+      "name": "LED Downlight 12W",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0040",
+      "name": "Emergency Light",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0041",
+      "name": "Grounding Rod 5/8x10ft",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0042",
+      "name": "Grounding Wire Bare Copper 22mm2",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "M"
+    },
+    {
+      "itemCode": "TST-0043",
+      "name": "UPS 3kVA Online",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0044",
+      "name": "UPS 1kVA Line Interactive",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0045",
+      "name": "Automatic Transfer Switch 100A",
+      "itemClass": "Materials",
+      "itemGroup": "Electrical",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0046",
+      "name": "Portland Cement 40kg",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "BAG"
+    },
+    {
+      "itemCode": "TST-0047",
+      "name": "Sand, washed",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "SQM"
+    },
+    {
+      "itemCode": "TST-0048",
+      "name": "Gravel 3/4",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "SQM"
+    },
+    {
+      "itemCode": "TST-0049",
+      "name": "Concrete Hollow Block 4in",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0050",
+      "name": "Deformed Bar 10mm x 6m",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0051",
+      "name": "Plywood Marine 3/4in",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0052",
+      "name": "Gypsum Board 12mm",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0053",
+      "name": "Metal Furring Channel",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0054",
+      "name": "Paint Latex White 4L",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0055",
+      "name": "Epoxy Floor Coating",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "LTR"
+    },
+    {
+      "itemCode": "TST-0056",
+      "name": "Ceramic Floor Tile 60x60",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "SQM"
+    },
+    {
+      "itemCode": "TST-0057",
+      "name": "Tile Adhesive 20kg",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "BAG"
+    },
+    {
+      "itemCode": "TST-0058",
+      "name": "Aluminum Glass Door",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0059",
+      "name": "Steel Door with Frame",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0060",
+      "name": "Ceiling Board 2x2",
+      "itemClass": "Materials",
+      "itemGroup": "Civil & Finishes",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0061",
+      "name": "CCTV IP Camera Dome 4MP",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0062",
+      "name": "CCTV IP Camera Bullet 4MP",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0063",
+      "name": "Network Video Recorder 16-Ch",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0064",
+      "name": "Hard Drive Surveillance 4TB",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0065",
+      "name": "Access Control Reader",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0066",
+      "name": "Magnetic Door Lock 600lb",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "SET"
+    },
+    {
+      "itemCode": "TST-0067",
+      "name": "Fire Alarm Control Panel",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0068",
+      "name": "Smoke Detector",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0069",
+      "name": "Fire Extinguisher ABC 10lbs",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0070",
+      "name": "Safety Helmet",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0071",
+      "name": "Safety Vest Reflective",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0072",
+      "name": "Safety Shoes",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "PAIR"
+    },
+    {
+      "itemCode": "TST-0073",
+      "name": "Safety Harness Full Body",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "SET"
+    },
+    {
+      "itemCode": "TST-0074",
+      "name": "First Aid Kit",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "SET"
+    },
+    {
+      "itemCode": "TST-0075",
+      "name": "Warning Signage Set",
+      "itemClass": "Equipment",
+      "itemGroup": "Safety & Security",
+      "unit": "SET"
+    },
+    {
+      "itemCode": "TST-0076",
+      "name": "Cable Tester RJ45",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0077",
+      "name": "Crimping Tool RJ45",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0078",
+      "name": "Punch Down Tool",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0079",
+      "name": "Fusion Splicer",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0080",
+      "name": "Electrical Tape 20m",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "ROLL"
+    },
+    {
+      "itemCode": "TST-0081",
+      "name": "Cable Labels, 500pcs",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "ROLL"
+    },
+    {
+      "itemCode": "TST-0082",
+      "name": "Heat Shrink Tubing 6mm",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "M"
+    },
+    {
+      "itemCode": "TST-0083",
+      "name": "Teflon Tape",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "ROLL"
+    },
+    {
+      "itemCode": "TST-0084",
+      "name": "Expansion Bolt 10mm",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0085",
+      "name": "Screw Assorted, 100pcs",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "BOX"
+    },
+    {
+      "itemCode": "TST-0086",
+      "name": "Silicone Sealant",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0087",
+      "name": "Cutting Disc 4in",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0088",
+      "name": "Drill Bit Set Masonry",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "SET"
+    },
+    {
+      "itemCode": "TST-0089",
+      "name": "Extension Cord 10m",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "PC"
+    },
+    {
+      "itemCode": "TST-0090",
+      "name": "Rubber Gloves",
+      "itemClass": "Consumables",
+      "itemGroup": "Tools & Consumables",
+      "unit": "PAIR"
+    },
+    {
+      "itemCode": "TST-0091",
+      "name": "Cabling Installation, per drop",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "LOT"
+    },
+    {
+      "itemCode": "TST-0092",
+      "name": "Fiber Splicing, per core",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "LOT"
+    },
+    {
+      "itemCode": "TST-0093",
+      "name": "Network Device Configuration",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0094",
+      "name": "Rack and Stack Installation",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "UNIT"
+    },
+    {
+      "itemCode": "TST-0095",
+      "name": "Electrical Installation Labor",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "HR"
+    },
+    {
+      "itemCode": "TST-0096",
+      "name": "Civil Works Labor",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "DAY"
+    },
+    {
+      "itemCode": "TST-0097",
+      "name": "Painting Works Labor",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "SQM"
+    },
+    {
+      "itemCode": "TST-0098",
+      "name": "Project Supervision",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "DAY"
+    },
+    {
+      "itemCode": "TST-0099",
+      "name": "Testing and Commissioning",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "LOT"
+    },
+    {
+      "itemCode": "TST-0100",
+      "name": "Site Survey",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "DAY"
+    },
+    {
+      "itemCode": "TST-0101",
+      "name": "Project Management Fee",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "LOT"
+    },
+    {
+      "itemCode": "TST-0102",
+      "name": "Training of End Users",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "DAY"
+    },
+    {
+      "itemCode": "TST-0103",
+      "name": "Equipment Transport and Hauling",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "LOT"
+    },
+    {
+      "itemCode": "TST-0104",
+      "name": "Permits and Documentation",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "LOT"
+    },
+    {
+      "itemCode": "TST-0105",
+      "name": "As-Built Plans",
+      "itemClass": "Services",
+      "itemGroup": "Labor & Services",
+      "unit": "LOT"
+    }
+  ],
+  "prices": [
+    {
+      "sourceId": -1,
+      "itemCode": "TST-0001",
+      "unit": "ROLL",
+      "price": 6850,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -2,
+      "itemCode": "TST-0002",
+      "unit": "ROLL",
+      "price": 9400,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -3,
+      "itemCode": "TST-0003",
+      "unit": "M",
+      "price": 58,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -4,
+      "itemCode": "TST-0004",
+      "unit": "M",
+      "price": 96,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -5,
+      "itemCode": "TST-0005",
+      "unit": "M",
+      "price": 24,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -6,
+      "itemCode": "TST-0006",
+      "unit": "M",
+      "price": 32,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -7,
+      "itemCode": "TST-0007",
+      "unit": "M",
+      "price": 49,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -8,
+      "itemCode": "TST-0008",
+      "unit": "M",
+      "price": 74,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -9,
+      "itemCode": "TST-0009",
+      "unit": "M",
+      "price": 28,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -10,
+      "itemCode": "TST-0010",
+      "unit": "PC",
+      "price": 46,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -11,
+      "itemCode": "TST-0011",
+      "unit": "PC",
+      "price": 62,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -12,
+      "itemCode": "TST-0012",
+      "unit": "PC",
+      "price": 720,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -13,
+      "itemCode": "TST-0013",
+      "unit": "BOX",
+      "price": 95,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -14,
+      "itemCode": "TST-0014",
+      "unit": "ROLL",
+      "price": 180,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -15,
+      "itemCode": "TST-0015",
+      "unit": "BOX",
+      "price": 980,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -16,
+      "itemCode": "TST-0016",
+      "unit": "UNIT",
+      "price": 14500,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -17,
+      "itemCode": "TST-0017",
+      "unit": "UNIT",
+      "price": 31800,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -18,
+      "itemCode": "TST-0018",
+      "unit": "UNIT",
+      "price": 26900,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -19,
+      "itemCode": "TST-0019",
+      "unit": "UNIT",
+      "price": 8900,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -20,
+      "itemCode": "TST-0020",
+      "unit": "UNIT",
+      "price": 13400,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -21,
+      "itemCode": "TST-0021",
+      "unit": "UNIT",
+      "price": 54000,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -22,
+      "itemCode": "TST-0022",
+      "unit": "UNIT",
+      "price": 38500,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -23,
+      "itemCode": "TST-0023",
+      "unit": "UNIT",
+      "price": 82000,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -24,
+      "itemCode": "TST-0024",
+      "unit": "PC",
+      "price": 2650,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -25,
+      "itemCode": "TST-0025",
+      "unit": "PC",
+      "price": 95,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -26,
+      "itemCode": "TST-0026",
+      "unit": "PC",
+      "price": 140,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -27,
+      "itemCode": "TST-0027",
+      "unit": "PC",
+      "price": 320,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -28,
+      "itemCode": "TST-0028",
+      "unit": "PC",
+      "price": 3900,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -29,
+      "itemCode": "TST-0029",
+      "unit": "UNIT",
+      "price": 24500,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -30,
+      "itemCode": "TST-0030",
+      "unit": "PC",
+      "price": 780,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -31,
+      "itemCode": "TST-0031",
+      "unit": "PC",
+      "price": 420,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -32,
+      "itemCode": "TST-0032",
+      "unit": "PC",
+      "price": 510,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -33,
+      "itemCode": "TST-0033",
+      "unit": "PC",
+      "price": 880,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -34,
+      "itemCode": "TST-0034",
+      "unit": "UNIT",
+      "price": 3800,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -35,
+      "itemCode": "TST-0035",
+      "unit": "UNIT",
+      "price": 6900,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -36,
+      "itemCode": "TST-0036",
+      "unit": "PC",
+      "price": 135,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -37,
+      "itemCode": "TST-0037",
+      "unit": "PC",
+      "price": 85,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -38,
+      "itemCode": "TST-0038",
+      "unit": "PC",
+      "price": 1250,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -39,
+      "itemCode": "TST-0039",
+      "unit": "PC",
+      "price": 340,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -40,
+      "itemCode": "TST-0040",
+      "unit": "PC",
+      "price": 1450,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -41,
+      "itemCode": "TST-0041",
+      "unit": "PC",
+      "price": 1180,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -42,
+      "itemCode": "TST-0042",
+      "unit": "M",
+      "price": 118,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -43,
+      "itemCode": "TST-0043",
+      "unit": "UNIT",
+      "price": 48500,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -44,
+      "itemCode": "TST-0044",
+      "unit": "UNIT",
+      "price": 7800,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -45,
+      "itemCode": "TST-0045",
+      "unit": "UNIT",
+      "price": 36500,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -46,
+      "itemCode": "TST-0046",
+      "unit": "BAG",
+      "price": 265,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -47,
+      "itemCode": "TST-0047",
+      "unit": "SQM",
+      "price": 1100,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -48,
+      "itemCode": "TST-0048",
+      "unit": "SQM",
+      "price": 1300,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -49,
+      "itemCode": "TST-0049",
+      "unit": "PC",
+      "price": 14,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -50,
+      "itemCode": "TST-0050",
+      "unit": "PC",
+      "price": 245,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -51,
+      "itemCode": "TST-0051",
+      "unit": "PC",
+      "price": 1450,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -52,
+      "itemCode": "TST-0052",
+      "unit": "PC",
+      "price": 385,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -53,
+      "itemCode": "TST-0053",
+      "unit": "PC",
+      "price": 95,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -54,
+      "itemCode": "TST-0054",
+      "unit": "PC",
+      "price": 780,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -55,
+      "itemCode": "TST-0055",
+      "unit": "LTR",
+      "price": 520,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -56,
+      "itemCode": "TST-0056",
+      "unit": "SQM",
+      "price": 620,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -57,
+      "itemCode": "TST-0057",
+      "unit": "BAG",
+      "price": 340,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -58,
+      "itemCode": "TST-0058",
+      "unit": "UNIT",
+      "price": 9800,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -59,
+      "itemCode": "TST-0059",
+      "unit": "UNIT",
+      "price": 7600,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -60,
+      "itemCode": "TST-0060",
+      "unit": "PC",
+      "price": 210,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -61,
+      "itemCode": "TST-0061",
+      "unit": "UNIT",
+      "price": 5200,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -62,
+      "itemCode": "TST-0062",
+      "unit": "UNIT",
+      "price": 5600,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -63,
+      "itemCode": "TST-0063",
+      "unit": "UNIT",
+      "price": 21500,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -64,
+      "itemCode": "TST-0064",
+      "unit": "UNIT",
+      "price": 6900,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -65,
+      "itemCode": "TST-0065",
+      "unit": "UNIT",
+      "price": 4800,
+      "fluctuationRate": 18,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -66,
+      "itemCode": "TST-0066",
+      "unit": "SET",
+      "price": 3200,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -67,
+      "itemCode": "TST-0067",
+      "unit": "UNIT",
+      "price": 18500,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -68,
+      "itemCode": "TST-0068",
+      "unit": "PC",
+      "price": 980,
+      "fluctuationRate": 12,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -69,
+      "itemCode": "TST-0069",
+      "unit": "UNIT",
+      "price": 1750,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -70,
+      "itemCode": "TST-0070",
+      "unit": "PC",
+      "price": 260,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -71,
+      "itemCode": "TST-0071",
+      "unit": "PC",
+      "price": 180,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -72,
+      "itemCode": "TST-0072",
+      "unit": "PAIR",
+      "price": 1100,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -73,
+      "itemCode": "TST-0073",
+      "unit": "SET",
+      "price": 2450,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -74,
+      "itemCode": "TST-0074",
+      "unit": "SET",
+      "price": 1350,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -75,
+      "itemCode": "TST-0075",
+      "unit": "SET",
+      "price": 620,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -76,
+      "itemCode": "TST-0076",
+      "unit": "UNIT",
+      "price": 2100,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -77,
+      "itemCode": "TST-0077",
+      "unit": "UNIT",
+      "price": 950,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -78,
+      "itemCode": "TST-0078",
+      "unit": "UNIT",
+      "price": 680,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -79,
+      "itemCode": "TST-0079",
+      "unit": "UNIT",
+      "price": 98000,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -80,
+      "itemCode": "TST-0080",
+      "unit": "ROLL",
+      "price": 45,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -81,
+      "itemCode": "TST-0081",
+      "unit": "ROLL",
+      "price": 320,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -82,
+      "itemCode": "TST-0082",
+      "unit": "M",
+      "price": 22,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -83,
+      "itemCode": "TST-0083",
+      "unit": "ROLL",
+      "price": 18,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -84,
+      "itemCode": "TST-0084",
+      "unit": "PC",
+      "price": 12,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -85,
+      "itemCode": "TST-0085",
+      "unit": "BOX",
+      "price": 150,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -86,
+      "itemCode": "TST-0086",
+      "unit": "PC",
+      "price": 230,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -87,
+      "itemCode": "TST-0087",
+      "unit": "PC",
+      "price": 38,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -88,
+      "itemCode": "TST-0088",
+      "unit": "SET",
+      "price": 720,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -89,
+      "itemCode": "TST-0089",
+      "unit": "PC",
+      "price": 580,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -90,
+      "itemCode": "TST-0090",
+      "unit": "PAIR",
+      "price": 85,
+      "fluctuationRate": 8,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -91,
+      "itemCode": "TST-0091",
+      "unit": "LOT",
+      "price": 950,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -92,
+      "itemCode": "TST-0092",
+      "unit": "LOT",
+      "price": 420,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -93,
+      "itemCode": "TST-0093",
+      "unit": "UNIT",
+      "price": 3500,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -94,
+      "itemCode": "TST-0094",
+      "unit": "UNIT",
+      "price": 4500,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -95,
+      "itemCode": "TST-0095",
+      "unit": "HR",
+      "price": 320,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -96,
+      "itemCode": "TST-0096",
+      "unit": "DAY",
+      "price": 850,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -97,
+      "itemCode": "TST-0097",
+      "unit": "SQM",
+      "price": 180,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -98,
+      "itemCode": "TST-0098",
+      "unit": "DAY",
+      "price": 3200,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -99,
+      "itemCode": "TST-0099",
+      "unit": "LOT",
+      "price": 12000,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -100,
+      "itemCode": "TST-0100",
+      "unit": "DAY",
+      "price": 4500,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -101,
+      "itemCode": "TST-0101",
+      "unit": "LOT",
+      "price": 25000,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -102,
+      "itemCode": "TST-0102",
+      "unit": "DAY",
+      "price": 6500,
+      "fluctuationRate": 20,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -103,
+      "itemCode": "TST-0103",
+      "unit": "LOT",
+      "price": 8500,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -104,
+      "itemCode": "TST-0104",
+      "unit": "LOT",
+      "price": 15000,
+      "fluctuationRate": 10,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "sourceId": -105,
+      "itemCode": "TST-0105",
+      "unit": "LOT",
+      "price": 9000,
+      "fluctuationRate": 15,
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    }
+  ]
+}
